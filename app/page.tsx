@@ -1,28 +1,20 @@
-import Link from "next/link";
-
-export default function Home() {
+export default function HomePage() {
   return (
-    <main style={{ padding: "40px" }}>
-      <h1>Week 9 Authentication Project</h1>
+    <main style={{ padding: "20px" }}>
+      <h1>Week 9 Project</h1>
 
       <p>
-        This project demonstrates authentication,
-        protected routes, OWASP security practices,
-        and performance testing.
+        Authentication, OWASP security mitigations and Lighthouse optimization.
       </p>
 
-      <br />
-
-      <Link href="/login">
-        Go to Login
-      </Link>
-
-      <br />
-      <br />
-
-      <Link href="/dashboard">
-        Go to Protected Dashboard
-      </Link>
+      <ul>
+        <li>
+          <a href="/login">Login Page</a>
+        </li>
+        <li>
+          <a href="/protected">Protected Page</a>
+        </li>
+      </ul>
     </main>
   );
 }

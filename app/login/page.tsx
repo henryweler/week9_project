@@ -1,55 +1,44 @@
-import { signIn } from "@/auth";
+"use client";
+
+import ThemeToggle from "../../components/ThemeToggle";
+import { useState } from "react";
 
 export default function LoginPage() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const handleLogin = (e: React.FormEvent) => {
+    e.preventDefault();
+    alert(`Login: ${email}`);
+  };
+
   return (
-    <main style={{ padding: "40px" }}>
-      <h1>Week 9 Login</h1>
+    <div style={{ padding: "40px" }}>
+      <ThemeToggle />
 
-      <form
-        action={async (formData) => {
-          "use server";
+      <h1>Login</h1>
 
-          await signIn("credentials", {
-            username: formData.get("username"),
-            password: formData.get("password"),
-            redirectTo: "/dashboard",
-          });
-        }}
-      >
+      <form onSubmit={handleLogin}>
         <div>
-          <label>Username</label>
-          <br />
-          <input name="username" required />
-        </div>
-
-        <br />
-
-        <div>
-          <label>Password</label>
-          <br />
           <input
-            type="password"
-            name="password"
-            required
+            type="email"
+            placeholder="Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
           />
         </div>
 
-        <br />
+        <div>
+          <input
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+        </div>
 
-        <button type="submit">
-          Sign In
-        </button>
+        <button type="submit">Login</button>
       </form>
-
-      <br />
-
-      <p>
-        Username: admin
-      </p>
-
-      <p>
-        Password: password
-      </p>
-    </main>
+    </div>
   );
 }
